@@ -1,0 +1,21 @@
+{
+  "name": "rasd-vision-platform",
+  "version": "1.0.0",
+  "description": "منصة رَصْد المحلية لكشف الأشخاص وتحديد النوع (ذكر/أنثى) عبر الكاميرا المباشرة والفيديو والصور",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "computer-vision",
+    "face-detection",
+    "gender-classification",
+    "video-scanner",
+    "arabic"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@vladmandic/face-api": "^1.7.15"
+  }
+}
