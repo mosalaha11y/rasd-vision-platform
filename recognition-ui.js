@@ -163,11 +163,13 @@
     } else if (ui.recognitionEnabled) {
       toggle.checked = true;
       sub.textContent = consentedCount
-        ? `مفعّل — يقارن مع ${consentedCount} سجل مصرح به`
-        : 'مفعّل — لا توجد سجلات بموافقة نشطة بعد';
+        ? `مفعّل — يقارن مع ${consentedCount} سجل جاهز (بقوالب)`
+        : 'مفعّل — أضف صورة وجه لشخص في «الأشخاص» لتفعيل المطابقة';
     } else {
       toggle.checked = false;
-      sub.textContent = `${consentedCount} سجل مصرح به جاهز للمطابقة`;
+      sub.textContent = consentedCount
+        ? `${consentedCount} سجل جاهز للمطابقة`
+        : 'أضف صوراً في «الأشخاص» لتفعيل المطابقة';
     }
 
     const hudRecPill = $('hud-rec-pill');
@@ -830,7 +832,7 @@
     if (!Vault.isUnlocked()) return;
     const stats = await Vault.getDashboardStats();
     $('dash-stat-registered').textContent = String(stats.registeredPersons);
-    $('dash-stat-consented').textContent = `${stats.consentedPersons} بموافقة نشطة`;
+    $('dash-stat-consented').textContent = `${stats.consentedPersons} جاهز بقوالب وجه`;
     $('dash-stat-detected').textContent = String(stats.detectedFaces);
     $('dash-stat-matches').textContent = String(stats.potentialMatches);
     $('dash-stat-verify').textContent = String(stats.needsVerification);

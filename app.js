@@ -148,7 +148,7 @@
     ratioFemale: document.getElementById('ratio-female'),
     ratioUncertain: document.getElementById('ratio-uncertain'),
 
-    filterChips: Array.from(document.querySelectorAll('.filter-chip')),
+    filterChips: Array.from(document.querySelectorAll('.filter-row .filter-chip')),
     countAll: document.getElementById('count-all'),
     countMale: document.getElementById('count-male'),
     countFemale: document.getElementById('count-female'),
