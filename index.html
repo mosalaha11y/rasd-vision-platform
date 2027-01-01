@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رَصْد | منصة المسح البصري وتحديد النوع (ذكر / أنثى)</title>
+  <title>رَصْد | منصة التعرف على الوجوه وإدارة الأشخاص</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314b8a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7V5a2 2 0 0 1 2-2h2'/%3E%3Cpath d='M17 3h2a2 2 0 0 1 2 2v2'/%3E%3Cpath d='M21 17v2a2 2 0 0 1-2 2h-2'/%3E%3Cpath d='M7 21H5a2 2 0 0 1-2-2v-2'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3Cpath d='M7.5 17a5 5 0 0 1 9 0'/%3E%3C/svg%3E" />
-  <meta name="description" content="منصة عربية محلية بالكامل تستخدم الذكاء الاصطناعي لرصد الأشخاص في الكاميرا المباشرة ومقاطع الفيديو والصور وتحديد النوع (ذكر أو أنثى) مع التتبع والتقارير." />
+  <meta name="description" content="منصة عربية محلية وآمنة لإدارة الأشخاص والتعرف على الوجوه بتشفير AES-GCM-256 وموافقة صريحة، مع رصد الكاميرا المباشرة والفيديو والصور." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -27,24 +27,24 @@
       </div>
       <div class="brand-text">
         <h1 class="brand-title">رَصْد</h1>
-        <span class="brand-sub">المسح البصري وتحديد النوع محلياً</span>
+        <span class="brand-sub">إدارة الأشخاص والتعرف المشفّر</span>
       </div>
     </div>
 
-    <nav class="mode-tabs" role="tablist" aria-label="أوضاع الفحص">
+    <nav class="mode-tabs" role="tablist" aria-label="أقسام المنصة">
       <button type="button" class="mode-tab active" data-mode="camera" role="tab" aria-selected="true" id="tab-camera">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
           <circle cx="12" cy="13" r="3" />
         </svg>
-        <span>الكاميرا المباشرة</span>
+        <span>الكاميرا</span>
       </button>
       <button type="button" class="mode-tab" data-mode="video" role="tab" aria-selected="false" id="tab-video">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="23 7 16 12 23 17 23 7" />
           <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
         </svg>
-        <span>مسح فيديو</span>
+        <span>فيديو</span>
       </button>
       <button type="button" class="mode-tab" data-mode="image" role="tab" aria-selected="false" id="tab-image">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -52,15 +52,44 @@
           <circle cx="8.5" cy="8.5" r="1.5" />
           <polyline points="21 15 16 10 5 21" />
         </svg>
-        <span>فحص صورة</span>
+        <span>صور</span>
+      </button>
+      <button type="button" class="mode-tab" data-mode="people" role="tab" aria-selected="false" id="tab-people">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <span>الأشخاص</span>
+      </button>
+      <button type="button" class="mode-tab" data-mode="dashboard" role="tab" aria-selected="false" id="tab-dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="9" rx="1" />
+          <rect x="14" y="3" width="7" height="5" rx="1" />
+          <rect x="14" y="12" width="7" height="9" rx="1" />
+          <rect x="3" y="16" width="7" height="5" rx="1" />
+        </svg>
+        <span>لوحة التحكم</span>
       </button>
     </nav>
 
     <div class="header-actions">
       <div class="model-status loading" id="model-status" title="حالة نماذج الذكاء الاصطناعي المحلية">
         <span class="status-dot"></span>
-        <span class="status-label" id="model-status-text">جاري تحميل النماذج...</span>
+        <span class="status-label" id="model-status-text">تحميل النموذج...</span>
       </div>
+      <button type="button" class="vault-btn" id="btn-vault-status" title="إدارة الخزنة المشفّرة وتسجيل الدخول">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="vault-icon-locked">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="vault-icon-unlocked" class="hidden">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+        </svg>
+        <span id="vault-btn-text">دخول</span>
+      </button>
       <a href="https://github.com/mosalaha11y/rasd-vision-platform/archive/refs/heads/main.zip" target="_blank" rel="noopener" class="icon-btn" id="btn-download-zip" aria-label="تحميل المشروع ZIP" title="تحميل المشروع مضغوطاً ZIP من GitHub">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -95,16 +124,16 @@
 
   <div class="env-warning hidden" id="file-protocol-warning" role="alert">
     <strong>تنبيه التشغيل:</strong>
-    <span>تم فتح الملف مباشرة عبر <code class="mono">file://</code>، وقد يمنع المتصفح تحميل نماذج الذكاء الاصطناعي المحلية. شغّل المنصة بالأمر <code class="mono">npm start</code> ثم افتح <code class="mono">http://127.0.0.1:4173</code>.</span>
+    <span>تم فتح الملف مباشرة عبر <code class="mono">file://</code>، وقد يمنع المتصفح تحميل نماذج الذكاء الاصطناعي أو التشفير. شغّل المنصة بالأمر <code class="mono">npm start</code> ثم افتح <code class="mono">http://127.0.0.1:4173</code>.</span>
   </div>
 
   <!-- Hidden file inputs -->
   <input type="file" id="video-input" accept="video/*" class="hidden" />
   <input type="file" id="image-input" accept="image/*" class="hidden" />
+  <input type="file" id="person-photos-input" accept="image/*" multiple class="hidden" />
 
-  <!-- Main Workspace -->
-  <main class="workspace">
-    <!-- Left/Main Stage Column -->
+  <!-- VIEW 1: Scanner Workspace (Camera / Video / Image) -->
+  <main class="workspace" id="view-scanner">
     <section class="stage-column" aria-label="منصة العرض والتحليل">
       <div class="media-stage-wrapper" id="media-stage">
         <video id="media-video" class="media-element hidden" playsinline webkit-playsinline autoplay muted></video>
@@ -127,6 +156,7 @@
           <span class="hud-pill"><span id="hud-frame-count" class="mono">0</span><span>في الإطار</span></span>
           <span class="hud-pill"><span class="dot-male"></span><span id="hud-frame-male" class="mono">0</span></span>
           <span class="hud-pill"><span class="dot-female"></span><span id="hud-frame-female" class="mono">0</span></span>
+          <span class="hud-pill hidden" id="hud-rec-pill"><span class="dot-match"></span><span id="hud-frame-match" class="mono">0</span><span>مطابقة</span></span>
           <span class="hud-pill hidden" id="hud-fps-pill"><span id="hud-fps" class="mono">0</span><span>FPS</span></span>
           <span class="hud-pill" id="hud-model-pill">Tiny</span>
         </div>
@@ -140,15 +170,13 @@
             </svg>
           </div>
           <h2>ابدأ الرصد عبر الكاميرا المباشرة</h2>
-          <p>تتعرف المنصة تلقائياً على جميع الأشخاص أمام الكاميرا وتحدد النوع (ذكر / أنثى) مع نسبة الثقة محلياً دون رفع أي بيانات.</p>
+          <p>اكتشاف الأشخاص وتصنيفهم، ومقارنة الوجوه مع السجلات المصرح بها محلياً باستخدام <strong class="mono">Face Recognition</strong> دون حفظ صور الكاميرا.</p>
           <div class="empty-actions">
             <button type="button" class="btn btn-primary" id="btn-empty-start-camera">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3" /></svg>
               تشغيل الكاميرا
             </button>
-            <button type="button" class="btn" id="btn-empty-switch-video">
-              رفع فيديو بدلاً من ذلك
-            </button>
+            <button type="button" class="btn" id="btn-empty-switch-video">رفع فيديو</button>
           </div>
           <div class="sample-strip">
             <span class="sample-label">أو جرّب فوراً على صور تجريبية مدمجة:</span>
@@ -172,14 +200,14 @@
             </svg>
           </div>
           <h2>ارفع فيديو لمسح كل شخص فيه</h2>
-          <p>يمكنك تشغيل التحليل المباشر أثناء المشاهدة، أو تشغيل <strong>المسح الشامل التلقائي</strong> لفحص كامل المقطع واستخراج خط زمني لكل شخص.</p>
+          <p>يمكنك تشغيل التحليل المباشر أثناء المشاهدة، أو <strong>المسح الشامل التلقائي</strong> لفحص كامل المقطع واستخراج خط زمني لكل شخص مع المطابقة الاختيارية.</p>
           <div class="empty-actions">
             <button type="button" class="btn btn-primary" id="btn-empty-upload-video">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
               اختيار ملف فيديو
             </button>
           </div>
-          <p style="font-size: 11px; color: #64748b;">يدعم MP4 و WebM و MOV · يمكنك أيضاً سحب الملف وإفلاته هنا</p>
+          <p class="hint-dim">يدعم MP4 و WebM و MOV · يمكنك أيضاً سحب الملف وإفلاته هنا</p>
         </div>
 
         <!-- Empty State: Image -->
@@ -191,8 +219,8 @@
               <polyline points="21 15 16 10 5 21" />
             </svg>
           </div>
-          <h2>افحص صورة وحدد نوع كل شخص فيها</h2>
-          <p>ارفع أي صورة شخصية أو جماعية وسيتم تحديد جميع الوجوه وتصنيف كل شخص كـ «ذكر» أو «أنثى» مع نسبة الدقة.</p>
+          <h2>افحص صورة وابحث عن تطابقات</h2>
+          <p>ارفع صورة شخصية أو جماعية لتصنيف الأشخاص واستخراج التمثيلات الرقمية (<span class="mono">Face Embeddings</span>) لمقارنتها مع السجلات المصرح بها.</p>
           <div class="empty-actions">
             <button type="button" class="btn btn-primary" id="btn-empty-upload-image">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
@@ -229,7 +257,6 @@
 
       <!-- Stage Controls Bar -->
       <div class="controls-bar" id="controls-bar">
-        <!-- Camera Controls -->
         <div class="controls-group" id="controls-camera">
           <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-camera">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3" /></svg>
@@ -244,7 +271,6 @@
           </button>
         </div>
 
-        <!-- Video Controls -->
         <div class="controls-group hidden" id="controls-video">
           <button type="button" class="btn btn-sm" id="btn-upload-video">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
@@ -266,7 +292,6 @@
           </select>
         </div>
 
-        <!-- Image Controls -->
         <div class="controls-group hidden" id="controls-image">
           <button type="button" class="btn btn-primary btn-sm" id="btn-upload-image">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
@@ -277,7 +302,6 @@
           <button type="button" class="btn btn-sm" id="btn-rescan-image" disabled>إعادة الفحص</button>
         </div>
 
-        <!-- Shared Tools -->
         <div class="controls-group">
           <button type="button" class="btn btn-sm" id="btn-privacy-blur" title="تمويه الوجوه لحماية الخصوصية">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" /><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
@@ -310,18 +334,33 @@
       </div>
 
       <div class="accuracy-note">
-        <strong>ملاحظة الخصوصية والدقة:</strong> تتم معالجة الكاميرا والفيديو بالكامل داخل جهازك دون رفع أي محتوى للإنترنت. التصنيف البصري للنوع (ذكر / أنثى) تقدير احتمالي مبني على ملامح الوجه وقد يتأثر بالإضاءة أو الزاوية أو التغطية؛ يمكنك النقر على تصنيف أي شخص في السجل لتعديله يدوياً.
+        <strong>سياسة الخصوصية والدقة:</strong> تتم المعالجة محلياً داخل جهازك دون رفع أي صور أو فيديو، ولا تُحفظ صور الكاميرا في سجل العمليات. نتائج التصنيف ونسبة التشابه <strong>تقدير احتمالي وليست إثباتاً قاطعاً للهوية</strong>؛ يُحظر استخدام المنصة لمراقبة الأشخاص دون علمهم أو لاتخاذ قرارات حساسة دون تحقق بشري.
       </div>
     </section>
 
-    <!-- Right/End Inspector Sidebar -->
+    <!-- Inspector Sidebar -->
     <aside class="inspector-panel" aria-label="نتائج الرصد وسجل الأشخاص">
+      <!-- Face Recognition Toggle Strip -->
+      <div class="rec-strip" id="rec-strip">
+        <div class="rec-strip-info">
+          <div class="rec-strip-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+            <span>التعرف على الوجوه المسجّلة</span>
+          </div>
+          <span class="rec-strip-sub" id="rec-strip-sub">قارن الوجوه مع السجلات المصرح بها</span>
+        </div>
+        <label class="switch" aria-label="تفعيل التعرف على الوجوه">
+          <input type="checkbox" id="toggle-face-recognition" />
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
       <div class="summary-section">
         <div class="summary-head">
           <h2>ملخص الأشخاص المكتشفين</h2>
-          <span class="privacy-badge" title="جميع العمليات محلية داخل المتصفح">
+          <span class="privacy-badge" title="جميع العمليات محلية ومشفرة داخل المتصفح">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
-            معالجة محلية
+            محلي وآمن
           </span>
         </div>
 
@@ -380,17 +419,218 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg>
           تصدير CSV
         </button>
-        <button type="button" class="btn btn-sm" id="btn-export-json" disabled>
-          تصدير JSON
-        </button>
-        <button type="button" class="btn btn-sm btn-danger" id="btn-clear-log" disabled title="مسح السجل الحالي">
-          مسح
-        </button>
+        <button type="button" class="btn btn-sm" id="btn-export-json" disabled>تصدير JSON</button>
+        <button type="button" class="btn btn-sm btn-danger" id="btn-clear-log" disabled title="مسح السجل الحالي">مسح</button>
       </div>
     </aside>
   </main>
 
-  <!-- Settings Drawer -->
+  <!-- VIEW 2: People Management Page -->
+  <main class="page-view hidden" id="view-people" aria-label="إدارة الأشخاص المسجلين">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">إدارة الأشخاص والملفات الشخصية</h2>
+        <p class="page-sub">إضافة الأشخاص وتعديلهم وحذفهم بموافقة صريحة، مع تشفير قوالب الوجه محلياً باستخدام <span class="mono">AES-GCM-256</span>.</p>
+      </div>
+      <div class="page-actions">
+        <button type="button" class="btn btn-primary" id="btn-add-person">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+          إضافة شخص جديد
+        </button>
+      </div>
+    </div>
+
+    <div class="ethics-banner">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+      <span>لا تُستخرج أو تُحفظ قوالب الوجه إلا بعد إقرار <strong>موافقة الشخص الصريحة</strong>. يمكن سحب الموافقة وحذف جميع قوالب وصور الوجه نهائياً في أي وقت.</span>
+    </div>
+
+    <!-- Locked State -->
+    <div class="vault-gate hidden" id="people-vault-gate">
+      <div class="gate-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+      </div>
+      <h3>الخزنة المشفّرة مقفلة</h3>
+      <p>لحماية خصوصية الأشخاص وبيانات وجوههم، يلزم تسجيل الدخول كمسؤول أو مشغّل للوصول إلى السجلات المشفّرة.</p>
+      <button type="button" class="btn btn-primary" id="btn-people-unlock">فتح الخزنة المشفّرة</button>
+    </div>
+
+    <!-- Unlocked Content -->
+    <div id="people-content">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+          <input type="search" id="people-search" placeholder="بحث بالاسم أو الرقم التعريفي أو الوصف..." />
+        </div>
+        <div class="chip-group" id="people-consent-filters">
+          <button type="button" class="filter-chip active" data-pfilter="all">الكل</button>
+          <button type="button" class="filter-chip" data-pfilter="consented">بموافقة مفعّلة</button>
+          <button type="button" class="filter-chip" data-pfilter="withdrawn">بدون قوالب / مسحوبة</button>
+        </div>
+      </div>
+
+      <div class="persons-grid" id="persons-grid"></div>
+    </div>
+  </main>
+
+  <!-- VIEW 3: Dashboard Page -->
+  <main class="page-view hidden" id="view-dashboard" aria-label="لوحة التحكم وسجل عمليات التعرف">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">لوحة التحكم والأمان</h2>
+        <p class="page-sub">مؤشرات الأداء، سجل عمليات التعرف الزمني (دون حفظ صور الكاميرا)، وإدارة صلاحيات المسؤولين.</p>
+      </div>
+      <div class="page-actions">
+        <button type="button" class="btn btn-sm" id="btn-dash-export-logs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg>
+          تصدير السجل CSV
+        </button>
+        <button type="button" class="btn btn-sm btn-danger" id="btn-dash-clear-logs">مسح السجل</button>
+      </div>
+    </div>
+
+    <!-- Locked State -->
+    <div class="vault-gate hidden" id="dash-vault-gate">
+      <div class="gate-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+      </div>
+      <h3>سجل لوحة التحكم محمي</h3>
+      <p>سجّل الدخول لعرض إحصاءات التعرف وسجل العمليات المشفّر وإدارة صلاحيات الدخول.</p>
+      <button type="button" class="btn btn-primary" id="btn-dash-unlock">فتح الخزنة المشفّرة</button>
+    </div>
+
+    <div id="dash-content">
+      <!-- KPI Row -->
+      <div class="dash-kpis">
+        <div class="dash-kpi">
+          <span class="dash-kpi-label">الأشخاص المسجلون</span>
+          <strong class="dash-kpi-val mono" id="dash-stat-registered">0</strong>
+          <span class="dash-kpi-sub" id="dash-stat-consented">0 بموافقة نشطة</span>
+        </div>
+        <div class="dash-kpi">
+          <span class="dash-kpi-label">الوجوه المكتشفة</span>
+          <strong class="dash-kpi-val mono" id="dash-stat-detected">0</strong>
+          <span class="dash-kpi-sub">إجمالي عمليات الفحص</span>
+        </div>
+        <div class="dash-kpi match">
+          <span class="dash-kpi-label">مطابقات محتملة</span>
+          <strong class="dash-kpi-val mono" id="dash-stat-matches">0</strong>
+          <span class="dash-kpi-sub">ليست إثباتاً قاطعاً</span>
+        </div>
+        <div class="dash-kpi verify">
+          <span class="dash-kpi-label">Needs Verification</span>
+          <strong class="dash-kpi-val mono" id="dash-stat-verify">0</strong>
+          <span class="dash-kpi-sub">نتائج تحتاج مراجعة</span>
+        </div>
+        <div class="dash-kpi unknown">
+          <span class="dash-kpi-label">أشخاص غير معروفين</span>
+          <strong class="dash-kpi-val mono" id="dash-stat-unknown">0</strong>
+          <span class="dash-kpi-sub">Unknown Person</span>
+        </div>
+      </div>
+
+      <!-- Security & Policy Cards -->
+      <div class="dash-grid-2">
+        <section class="panel-card">
+          <div class="panel-card-head">
+            <h3>الأمان وتشفير القوالب وصلاحيات الدخول</h3>
+            <span class="badge-chip ok">AES-GCM-256</span>
+          </div>
+          <div class="security-rows">
+            <div class="sec-row">
+              <div>
+                <strong>الدور الحالي</strong>
+                <span class="sec-sub" id="dash-role-desc">مسؤول كامل الصلاحيات</span>
+              </div>
+              <button type="button" class="btn btn-sm" id="btn-dash-lock">قفل الخزنة</button>
+            </div>
+            <div class="sec-row" id="admin-only-operator-row">
+              <div>
+                <strong>حساب المشغّل (Operator)</strong>
+                <span class="sec-sub" id="dash-operator-status">غير مفعّل</span>
+              </div>
+              <button type="button" class="btn btn-sm" id="btn-manage-security">إدارة كلمات المرور</button>
+            </div>
+            <div class="sec-row">
+              <div>
+                <strong>سياسة الاحتفاظ بصور الكاميرا</strong>
+                <span class="sec-sub">لا يتم حفظ صور الكاميرا — تُسجَّل البيانات الوصفية فقط</span>
+              </div>
+              <span class="badge-chip ok">مفعّلة</span>
+            </div>
+            <div class="sec-row" id="admin-only-reset-row">
+              <div>
+                <strong>إعادة ضبط الخزنة بالكامل</strong>
+                <span class="sec-sub">حذف جميع الأشخاص وقوالب الوجه والسجلات نهائياً</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-danger" id="btn-reset-vault">حذف الكل</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-card-head">
+            <h3>إعدادات حساسية المطابقة</h3>
+            <span class="badge-chip warn">تقدير احتمالي</span>
+          </div>
+          <div class="settings-inline">
+            <div class="setting-group">
+              <label class="setting-label" for="dash-match-threshold">
+                <span>حد التطابق المحتمل (أقصى مسافة <span class="mono">L2</span>)</span>
+                <span class="mono" id="val-dash-match">0.48 (≈71%)</span>
+              </label>
+              <input type="range" id="dash-match-threshold" min="0.30" max="0.58" step="0.02" value="0.48" />
+              <span class="setting-hint">كلما قلت المسافة زادت صرامة المطابقة وقلّت التطابقات الخاطئة.</span>
+            </div>
+            <div class="setting-group">
+              <label class="setting-label" for="dash-verify-threshold">
+                <span>حد <span class="mono">Needs Verification</span></span>
+                <span class="mono" id="val-dash-verify">0.60 (≈53%)</span>
+              </label>
+              <input type="range" id="dash-verify-threshold" min="0.44" max="0.72" step="0.02" value="0.60" />
+              <span class="setting-hint">أي وجه يتجاوز هذه المسافة يُعرض مباشرة كـ <strong class="mono">Unknown Person</strong>.</span>
+            </div>
+            <label class="toggle-row">
+              <span>تسجيل عمليات التعرف في السجل الزمني</span>
+              <input type="checkbox" id="dash-log-enabled" checked />
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <!-- Logs Table -->
+      <section class="panel-card">
+        <div class="panel-card-head wrap">
+          <h3>سجل عمليات التعرف والتدقيق</h3>
+          <div class="chip-group" id="log-filters">
+            <button type="button" class="filter-chip active" data-lfilter="all">الكل</button>
+            <button type="button" class="filter-chip" data-lfilter="match">تطابق محتمل</button>
+            <button type="button" class="filter-chip" data-lfilter="needs_verification">Needs Verification</button>
+            <button type="button" class="filter-chip" data-lfilter="unknown">Unknown Person</button>
+            <button type="button" class="filter-chip" data-lfilter="audit">أحداث الأمان</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>التاريخ والوقت</th>
+                <th>النتيجة / الحدث</th>
+                <th>الاسم / الرقم التعريفي</th>
+                <th>نسبة التشابه</th>
+                <th>المصدر</th>
+                <th>ملاحظة</th>
+              </tr>
+            </thead>
+            <tbody id="logs-tbody"></tbody>
+          </table>
+          <div class="table-empty hidden" id="logs-empty">لا توجد سجلات مطابقة للعرض حالياً.</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Settings Drawer (Scanner) -->
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
   <aside class="settings-drawer" id="settings-drawer" aria-label="إعدادات التحليل" aria-hidden="true">
     <div class="drawer-header">
@@ -411,11 +651,11 @@
 
       <div class="setting-group">
         <label class="setting-label" for="setting-conf-threshold">
-          <span>حد الثقة الأدنى للتصنيف</span>
+          <span>حد الثقة الأدنى لتصنيف النوع</span>
           <span class="mono" id="val-conf-threshold">60%</span>
         </label>
         <input type="range" id="setting-conf-threshold" min="50" max="95" step="1" value="60" />
-        <span class="setting-hint">أي توقع تقل نسبته عن هذا الحد يُصنّف تلقائياً كـ «غير مؤكد» لتجنب الأخطاء العشوائية.</span>
+        <span class="setting-hint">أي توقع تقل نسبته عن هذا الحد يُصنّف تلقائياً كـ «غير مؤكد».</span>
       </div>
 
       <div class="setting-group">
@@ -424,7 +664,7 @@
           <span class="mono" id="val-score-threshold">0.50</span>
         </label>
         <input type="range" id="setting-score-threshold" min="0.25" max="0.85" step="0.05" value="0.50" />
-        <span class="setting-hint">اخفض القيمة لالتقاط الوجوه البعيدة أو الجانبية، أو ارفعها لتقليل الكشوفات الخاطئة.</span>
+        <span class="setting-hint">اخفض القيمة لالتقاط الوجوه البعيدة أو الجانبية.</span>
       </div>
 
       <div class="setting-group">
@@ -433,7 +673,7 @@
           <span>مطابقة بصمة الوجه (Face Re-ID)</span>
           <input type="checkbox" id="setting-reid" checked />
         </label>
-        <span class="setting-hint">يستخدم بصمة رقمية محلية (128 بُعداً) للتعرف على الشخص نفسه عند خروجه وعودته للفيديو حتى لا يُحسب مرتين.</span>
+        <span class="setting-hint">يستخدم بصمة رقمية محلية (128 بُعداً) للتعرف على الشخص نفسه عند خروجه وعودته للفيديو.</span>
       </div>
 
       <div class="setting-group">
@@ -443,7 +683,7 @@
           <input type="checkbox" id="setting-show-id" checked />
         </label>
         <label class="toggle-row">
-          <span>إظهار نسبة الثقة (%)</span>
+          <span>إظهار نسبة الثقة / التشابه (%)</span>
           <input type="checkbox" id="setting-show-conf" checked />
         </label>
         <label class="toggle-row">
@@ -458,10 +698,166 @@
     </div>
   </aside>
 
+  <!-- MODAL: Auth / Vault Setup & Login -->
+  <div class="modal-backdrop hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="auth-modal-title">الخزنة المشفّرة</h3>
+        <button type="button" class="icon-btn" id="btn-close-auth" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <form id="auth-form" class="modal-body">
+        <p class="modal-desc" id="auth-modal-desc"></p>
+
+        <div class="field-group hidden" id="auth-role-group">
+          <label for="auth-role">نوع الصلاحية</label>
+          <select id="auth-role" class="setting-select">
+            <option value="admin">مسؤول — Admin (صلاحية كاملة)</option>
+            <option value="operator">مشغّل — Operator (عرض وفحص فقط)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="auth-passphrase">كلمة المرور</label>
+          <input type="password" id="auth-passphrase" class="text-input" autocomplete="current-password" placeholder="أدخل كلمة مرور (6 أحرف على الأقل)" required />
+        </div>
+
+        <div class="field-group hidden" id="auth-confirm-group">
+          <label for="auth-passphrase-confirm">تأكيد كلمة المرور</label>
+          <input type="password" id="auth-passphrase-confirm" class="text-input" autocomplete="new-password" placeholder="أعد إدخال كلمة المرور" />
+        </div>
+
+        <label class="consent-box hidden" id="auth-policy-group">
+          <input type="checkbox" id="auth-policy-check" />
+          <span>أتعهد باستخدام المنصة وفق سياسة الخصوصية: الحصول على موافقة صريحة قبل تسجيل أي وجه، وعدم استخدام النتائج للمراقبة السرية أو القرارات الحساسة دون تحقق بشري.</span>
+        </label>
+
+        <div class="form-error hidden" id="auth-error"></div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary" id="btn-auth-submit">دخول</button>
+          <button type="button" class="btn" id="btn-auth-cancel">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Person -->
+  <div class="modal-backdrop hidden" id="person-modal" role="dialog" aria-modal="true" aria-labelledby="person-modal-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <h3 id="person-modal-title">إضافة شخص جديد</h3>
+        <button type="button" class="icon-btn" id="btn-close-person-modal" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <form id="person-form" class="modal-body">
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="person-fullname">الاسم الكامل *</label>
+            <input type="text" id="person-fullname" class="text-input" placeholder="مثال: أحمد محمد علي" required />
+          </div>
+          <div class="field-group">
+            <label for="person-external-id">الرقم التعريفي *</label>
+            <input type="text" id="person-external-id" class="text-input mono" placeholder="ID-1001" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="person-notes">معلومات وصفية اختيارية</label>
+          <textarea id="person-notes" class="text-input" rows="2" placeholder="القسم، الدور الوظيفي، ملاحظات المسؤول..."></textarea>
+        </div>
+
+        <label class="consent-box">
+          <input type="checkbox" id="person-consent-check" />
+          <span>أقرّ بوجود <strong>موافقة صريحة من الشخص</strong> لتسجيل صورته واستخراج قوالب الوجه الرقمية وتشفيرها محلياً لأغراض التعرف المصرح بها، مع حقه في سحب الموافقة وحذف بياناته في أي وقت.</span>
+        </label>
+
+        <div class="field-group">
+          <div class="label-row">
+            <label>صور الوجه للتسجيل (متعددة لتحسين الدقة)</label>
+            <button type="button" class="btn btn-sm" id="btn-upload-person-photos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
+              إضافة صور
+            </button>
+          </div>
+          <p class="setting-hint" id="person-photos-status">أضف صورة واضحة واحدة أو أكثر لوجه الشخص بموافقته (صورة أمامية بإضاءة جيدة).</p>
+          <div class="enroll-photos-grid" id="enroll-photos-grid"></div>
+        </div>
+
+        <div class="form-error hidden" id="person-form-error"></div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary" id="btn-save-person">حفظ وتشفير الملف</button>
+          <button type="button" class="btn" id="btn-cancel-person">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Person Profile / Match Details -->
+  <div class="modal-backdrop hidden" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="profile-modal-title">ملف الشخص</h3>
+        <button type="button" class="icon-btn" id="btn-close-profile-modal" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="profile-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Admin Security / Operator Management -->
+  <div class="modal-backdrop hidden" id="security-modal" role="dialog" aria-modal="true" aria-labelledby="security-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="security-modal-title">إدارة كلمات المرور والصلاحيات</h3>
+        <button type="button" class="icon-btn" id="btn-close-security-modal" aria-label="إغلاق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="operator-form" class="security-subform">
+          <h4>حساب المشغّل (Operator — صلاحية فحص وقراءة فقط)</h4>
+          <p class="setting-hint">يمكن للمشغّل تشغيل التعرف وعرض الملفات دون صلاحية الإضافة أو التعديل أو الحذف.</p>
+          <div class="field-group">
+            <label for="op-passphrase">كلمة مرور المشغّل (اتركها فارغة للتعطيل)</label>
+            <input type="password" id="op-passphrase" class="text-input" placeholder="6 أحرف على الأقل أو فارغة للتعطيل" />
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary btn-sm">حفظ حساب المشغّل</button>
+            <button type="button" class="btn btn-danger btn-sm" id="btn-disable-operator">تعطيل المشغّل</button>
+          </div>
+        </form>
+
+        <hr class="divider" />
+
+        <form id="admin-pass-form" class="security-subform">
+          <h4>تغيير كلمة مرور المسؤول (Admin)</h4>
+          <div class="field-group">
+            <label for="admin-current-pass">كلمة المرور الحالية</label>
+            <input type="password" id="admin-current-pass" class="text-input" required />
+          </div>
+          <div class="field-group">
+            <label for="admin-new-pass">كلمة المرور الجديدة</label>
+            <input type="password" id="admin-new-pass" class="text-input" required minlength="6" />
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-sm">تحديث كلمة مرور المسؤول</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <script src="lib/face-api.js"></script>
+  <script src="vault.js"></script>
+  <script src="recognition-ui.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

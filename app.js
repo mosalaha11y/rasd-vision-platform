@@ -580,8 +580,32 @@
     targetCtx.closePath();
   }
 
+  const REC_COLORS = {
+    match: { stroke: '#10b981', fill: 'rgba(16, 185, 129, 0.14)', badge: '#059669' },
+    needs_verification: { stroke: '#f59e0b', fill: 'rgba(245, 158, 11, 0.14)', badge: '#d97706' },
+    unknown: { stroke: '#94a3b8', fill: 'rgba(148, 163, 184, 0.12)', badge: '#475569' },
+  };
+
   function buildDetectionLabel(person, effective) {
     const ltr = (s) => `\u2066${s}\u2069`;
+    const recActive = Boolean(window.RasdRecUI && window.RasdRecUI.isRecognitionActive() && person.matchResult);
+    if (recActive) {
+      const m = person.matchResult;
+      const parts = [];
+      if (state.showId) parts.push(ltr(`#${person.id}`));
+      if (m.status === 'match' && m.person) {
+        parts.push(m.person.fullName);
+        if (state.showConf) parts.push(ltr(`${m.similarity}%`));
+      } else if (m.status === 'needs_verification' && m.person) {
+        parts.push(ltr('Needs Verification'));
+        parts.push(m.person.fullName);
+        if (state.showConf) parts.push(ltr(`${m.similarity}%`));
+      } else {
+        parts.push(ltr('Unknown Person'));
+      }
+      return parts.join(' · ');
+    }
+
     const parts = [];
     if (state.showId) parts.push(ltr(`#${person.id}`));
     parts.push(LABELS_AR[effective.label]);
@@ -595,14 +619,18 @@
   function renderDetectionsOnCanvas(targetCtx, sourceEl, detections, transform, isMirrored, fontScale = 1) {
     let frameMale = 0;
     let frameFemale = 0;
+    let frameMatch = 0;
+    const recOn = Boolean(window.RasdRecUI && window.RasdRecUI.isRecognitionActive());
 
     for (const item of detections) {
       const { box, person } = item;
       const effective = getEffectiveClass(person);
-      const palette = COLORS[effective.label];
+      const useRecPalette = recOn && person.matchResult && REC_COLORS[person.matchResult.status];
+      const palette = useRecPalette ? REC_COLORS[person.matchResult.status] : COLORS[effective.label];
 
       if (effective.label === 'male') frameMale++;
       else if (effective.label === 'female') frameFemale++;
+      if (recOn && person.matchResult && person.matchResult.status === 'match') frameMatch++;
 
       const bx = transform.offsetX + (isMirrored
         ? transform.drawW - (box.x + box.width) * transform.scale
@@ -659,7 +687,7 @@
 
       drawCornerBracketRect(targetCtx, bx, by, bw, bh, palette.stroke, Math.max(2, 2.8 * fontScale));
 
-      // Arabic Label Pill
+      // Label Pill
       const text = buildDetectionLabel(person, effective);
       const fontSize = Math.round(clamp(12 * fontScale, 11, 28));
       const padX = Math.round(9 * fontScale);
@@ -688,6 +716,9 @@
       targetCtx.fillText(text, pillX + pillW / 2, pillY + pillH / 2 + 0.5);
       targetCtx.restore();
     }
+
+    const matchEl = document.getElementById('hud-frame-match');
+    if (matchEl) matchEl.textContent = String(frameMatch);
 
     return { total: detections.length, male: frameMale, female: frameFemale };
   }
@@ -724,7 +755,10 @@
     if (!detector) return [];
     el.hudModelPill.textContent = detector === 'ssd' ? 'SSD' : 'Tiny';
 
-    if (useReId && !state.modelsLoaded.recognition) {
+    const recActive = Boolean(window.RasdRecUI && window.RasdRecUI.isRecognitionActive());
+    const needDescriptors = useReId || recActive;
+
+    if (needDescriptors && !state.modelsLoaded.recognition) {
       await ensureReIdLoaded();
     }
 
@@ -739,7 +773,7 @@
     let chain = faceapi.detectAllFaces(sourceEl, options);
     let results;
 
-    if (useReId && state.modelsLoaded.landmarkTiny && state.modelsLoaded.recognition) {
+    if (needDescriptors && state.modelsLoaded.landmarkTiny && state.modelsLoaded.recognition) {
       results = await chain.withFaceLandmarks(true).withAgeAndGender().withFaceDescriptors();
     } else {
       results = await chain.withAgeAndGender();
@@ -750,7 +784,14 @@
 
     const frameDetections = [];
     for (const det of results) {
-      const person = matchOrCreatePerson(det, sourceEl, timeSec, state.frameCounter, useReId);
+      const person = matchOrCreatePerson(det, sourceEl, timeSec, state.frameCounter, needDescriptors);
+      if (recActive && det.descriptor) {
+        person.matchResult = window.RasdRecUI.matchDescriptor(det.descriptor, state.mode, String(person.id));
+        person.matchResult.source = state.mode;
+        state.dirtyList = true;
+      } else {
+        person.matchResult = null;
+      }
       frameDetections.push({
         box: det.detection.box,
         person,
@@ -842,7 +883,8 @@
       .map((p) => {
         const eff = getEffectiveClass(p);
         const active = state.activePersonIdsInFrame.has(p.id) ? 1 : 0;
-        return `${p.id}:${eff.label}:${Math.round(eff.confidence * 100)}:${Math.round(p.ageEma)}:${p.sightings}:${active}:${p.manualOverride || ''}:${Math.round(p.firstSeenSec)}:${Math.round(p.lastSeenSec)}`;
+        const mKey = p.matchResult ? `${p.matchResult.status}:${p.matchResult.person?.id || ''}:${p.matchResult.similarity}` : '';
+        return `${p.id}:${eff.label}:${Math.round(eff.confidence * 100)}:${Math.round(p.ageEma)}:${p.sightings}:${active}:${p.manualOverride || ''}:${Math.round(p.firstSeenSec)}:${Math.round(p.lastSeenSec)}:${mKey}`;
       })
       .join('|');
 
@@ -854,13 +896,19 @@
       const eff = getEffectiveClass(p);
       const pct = Math.round(eff.confidence * 100);
       const isInFrame = state.activePersonIdsInFrame.has(p.id);
+      const match = window.RasdRecUI && window.RasdRecUI.isRecognitionActive() ? p.matchResult : null;
 
       const card = document.createElement('div');
-      card.className = `person-card${isInFrame ? ' active-frame' : ''}`;
+      let extraCls = isInFrame ? ' active-frame' : '';
+      if (match?.status === 'match') extraCls += ' match-ok clickable';
+      else if (match?.status === 'needs_verification') extraCls += ' match-verify clickable';
+      card.className = `person-card${extraCls}`;
 
       const thumb = document.createElement('img');
       thumb.className = 'person-thumb';
-      thumb.src = p.thumbUrl || 'assets/sample_duo.jpg';
+      thumb.src = (match?.person?.avatarDataUrl && match.status === 'match')
+        ? match.person.avatarDataUrl
+        : (p.thumbUrl || 'assets/sample_duo.jpg');
       thumb.alt = `شخص #${p.id}`;
 
       const info = document.createElement('div');
@@ -871,14 +919,21 @@
 
       const name = document.createElement('span');
       name.className = 'person-name';
-      name.innerHTML = `شخص <span class="mono">#${p.id}</span>${p.manualOverride ? '<span class="edited-tag">(معدّل)</span>' : ''}`;
+      if (match?.status === 'match' && match.person) {
+        name.textContent = match.person.fullName;
+      } else {
+        name.innerHTML = `شخص <span class="mono">#${p.id}</span>${p.manualOverride ? '<span class="edited-tag">(معدّل)</span>' : ''}`;
+      }
 
       const badge = document.createElement('button');
       badge.type = 'button';
       badge.className = `gender-badge ${eff.label}`;
       badge.title = 'انقر لتعديل التصنيف يدوياً';
       badge.textContent = LABELS_AR[eff.label];
-      badge.addEventListener('click', () => cyclePersonGender(p));
+      badge.addEventListener('click', (e) => {
+        e.stopPropagation();
+        cyclePersonGender(p);
+      });
 
       top.appendChild(name);
       top.appendChild(badge);
@@ -906,7 +961,10 @@
             ? formatTime(p.firstSeenSec)
             : `${formatTime(p.firstSeenSec)}–${formatTime(p.lastSeenSec)}`;
         jumpBtn.title = 'الانتقال إلى لحظة ظهور هذا الشخص في الفيديو';
-        jumpBtn.addEventListener('click', () => seekVideoTo(p.firstSeenSec));
+        jumpBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          seekVideoTo(p.firstSeenSec);
+        });
         rightMeta.appendChild(jumpBtn);
       } else {
         rightMeta.innerHTML = `رصد <span class="mono">×${p.sightings}</span>`;
@@ -916,8 +974,36 @@
       meta.appendChild(rightMeta);
 
       info.appendChild(top);
+      if (match) {
+        const mRow = document.createElement('div');
+        mRow.className = 'match-row';
+        const mBtn = document.createElement('button');
+        mBtn.type = 'button';
+        mBtn.className = `match-badge ${match.status}`;
+        if (match.status === 'match' && match.person) {
+          mBtn.textContent = `تطابق محتمل · ${match.similarity}%`;
+          mBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            window.RasdRecUI.openProfileModal(match.person, match);
+          });
+        } else if (match.status === 'needs_verification' && match.person) {
+          mBtn.textContent = `Needs Verification · ${match.person.fullName} (${match.similarity}%)`;
+          mBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            window.RasdRecUI.openProfileModal(match.person, match);
+          });
+        } else {
+          mBtn.textContent = 'Unknown Person';
+        }
+        mRow.appendChild(mBtn);
+        info.appendChild(mRow);
+      }
       info.appendChild(barTrack);
       info.appendChild(meta);
+
+      if (match && match.person) {
+        card.addEventListener('click', () => window.RasdRecUI.openProfileModal(match.person, match));
+      }
 
       card.appendChild(thumb);
       card.appendChild(info);
@@ -948,6 +1034,7 @@
     state.currentDetections = [];
     state.timeline = [];
     state.activePersonIdsInFrame.clear();
+    if (window.RasdRecUI) window.RasdRecUI.clearLogThrottle();
     clearOverlay();
     drawTimelineChart();
     refreshInspectorUI(true);
@@ -1527,6 +1614,16 @@
       tab.setAttribute('aria-selected', String(active));
     });
 
+    const isScanner = newMode === 'camera' || newMode === 'video' || newMode === 'image';
+    document.getElementById('view-scanner').classList.toggle('hidden', !isScanner);
+    document.getElementById('view-people').classList.toggle('hidden', newMode !== 'people');
+    document.getElementById('view-dashboard').classList.toggle('hidden', newMode !== 'dashboard');
+
+    if (newMode === 'people' || newMode === 'dashboard') {
+      if (window.RasdRecUI) window.RasdRecUI.syncVaultUI();
+      return;
+    }
+
     el.controlsCamera.classList.toggle('hidden', newMode !== 'camera');
     el.controlsVideo.classList.toggle('hidden', newMode !== 'video');
     el.controlsImage.classList.toggle('hidden', newMode !== 'image');
@@ -1809,6 +1906,22 @@
   // Initialize
   function init() {
     bindEvents();
+    if (window.RasdRecUI) {
+      window.RasdRecUI.init({
+        ensureModelsForRec: ensureReIdLoaded,
+        showToast,
+        onRecognitionChanged: async () => {
+          state.renderedListHash = '';
+          const src = getActiveSourceElement();
+          if (src && (state.mode === 'image' || (state.mode === 'video' && el.video.paused))) {
+            await runDetectionOnSource(src, { timeSec: state.mode === 'video' ? el.video.currentTime : 0 });
+          } else {
+            redrawCurrentOverlay();
+          }
+          refreshInspectorUI(true);
+        },
+      });
+    }
     updateStageVisibility();
     loadBaseModels();
   }
